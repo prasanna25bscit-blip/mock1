@@ -72,6 +72,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
+                        tooltip: 'Clear search',
                         icon: const Icon(Icons.clear_rounded),
                         onPressed: () {
                           _searchController.clear();
@@ -114,8 +115,25 @@ class _LibraryScreenState extends State<LibraryScreen> {
           const SizedBox(height: 8),
           Expanded(
             child: filtered.isEmpty
-                ? const Center(
-                    child: Text('No posters match your search.'),
+                ? Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text('No posters match your search.'),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() {
+                              _query = '';
+                              _selectedCategory = null;
+                            });
+                          },
+                          icon: const Icon(Icons.filter_alt_off_rounded),
+                          label: const Text('Clear filters'),
+                        ),
+                      ],
+                    ),
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.all(16),
