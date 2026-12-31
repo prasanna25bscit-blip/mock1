@@ -4,6 +4,7 @@ import '../core/seed_data.dart';
 import '../models/safety_poster.dart';
 import '../providers/posterly_provider.dart';
 import '../routes/app_routes.dart';
+import '../theme/app_theme.dart';
 import '../widgets/sign_badge.dart';
 
 class PosterDetailScreen extends StatelessWidget {
@@ -39,13 +40,16 @@ class PosterDetailScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: AppSpacing.screenPadding,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
+            padding: const EdgeInsets.symmetric(
+              vertical: AppSpacing.section,
+              horizontal: AppSpacing.lg,
+            ),
             decoration: BoxDecoration(
               color: poster.signType.color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(AppRadius.xl),
               border: Border.all(
                 color: poster.signType.color.withValues(alpha: 0.4),
               ),
@@ -57,15 +61,13 @@ class PosterDetailScreen extends StatelessWidget {
                   icon: poster.icon,
                   size: 88,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.lg),
                 Text(
                   poster.title,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: theme.textTheme.headlineSmall,
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSpacing.xs + 2),
                 Text(
                   poster.signType.label.toUpperCase(),
                   style: theme.textTheme.labelMedium?.copyWith(
@@ -77,59 +79,66 @@ class PosterDetailScreen extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
+          Text('Explanation', style: theme.textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.sm),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: AppSpacing.cardPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Sign Color Meaning',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
+                  Text('Sign Meaning', style: theme.textTheme.titleSmall),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(poster.signType.meaning),
-                  const Divider(height: 24),
-                  Text(
-                    'Why It Matters',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
+                  const Divider(height: AppSpacing.xxl),
+                  Text('Why It Matters', style: theme.textTheme.titleSmall),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(poster.description),
-                  const Divider(height: 24),
-                  Text(
-                    'Where You See It',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(poster.officeLocationExample),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 16),
-          Text(
-            'What to Do',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.lg),
+          Text('Preparation Steps', style: theme.textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.sm),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: AppSpacing.cardPadding,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _BulletRow(
+                    icon: Icons.location_on_outlined,
+                    text: 'Locate this sign: ${poster.officeLocationExample}',
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  const _BulletRow(
+                    icon: Icons.visibility_outlined,
+                    text: 'Review the nearest safe path or equipment before an emergency occurs.',
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  const _BulletRow(
+                    icon: Icons.groups_outlined,
+                    text: 'Share the location with new colleagues and office visitors.',
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Text('Response Guidance', style: theme.textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.sm),
+          Card(
+            child: Padding(
+              padding: AppSpacing.cardPadding,
               child: Column(
                 children: List.generate(poster.actionSteps.length, (index) {
                   return Padding(
                     padding: EdgeInsets.only(
-                      bottom: index == poster.actionSteps.length - 1 ? 0 : 12,
+                      bottom: index == poster.actionSteps.length - 1
+                          ? 0
+                          : AppSpacing.md,
                     ),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,7 +153,7 @@ class PosterDetailScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppSpacing.md),
                         Expanded(child: Text(poster.actionSteps[index])),
                       ],
                     ),
@@ -153,7 +162,36 @@ class PosterDetailScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.lg),
+          Text('Office Example', style: theme.textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.sm),
+          Card(
+            child: Padding(
+              padding: AppSpacing.cardPadding,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    poster.officeLocationExample,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  _BulletRow(
+                    icon: Icons.check_circle_outline_rounded,
+                    iconColor: AppTheme.safeGreen,
+                    text: 'Do: ${poster.actionSteps.first}',
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  const _BulletRow(
+                    icon: Icons.cancel_outlined,
+                    iconColor: AppTheme.prohibitionRed,
+                    text: 'Avoid: Ignoring the sign or blocking access around this area.',
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xl),
           FilledButton.icon(
             onPressed: () => controller.toggleLearned(poster.id),
             icon: Icon(
@@ -161,7 +199,7 @@ class PosterDetailScreen extends StatelessWidget {
             ),
             label: Text(isLearned ? 'Marked as Learned' : 'Mark as Learned'),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: AppSpacing.sm + 2),
           Row(
             children: [
               Expanded(
@@ -174,7 +212,7 @@ class PosterDetailScreen extends StatelessWidget {
                   label: const Text('Take Quiz'),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: OutlinedButton.icon(
                   onPressed: () {
@@ -192,6 +230,30 @@ class PosterDetailScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _BulletRow extends StatelessWidget {
+  const _BulletRow({
+    required this.icon,
+    required this.text,
+    this.iconColor,
+  });
+
+  final IconData icon;
+  final String text;
+  final Color? iconColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 18, color: iconColor),
+        const SizedBox(width: AppSpacing.sm),
+        Expanded(child: Text(text)),
+      ],
     );
   }
 }
