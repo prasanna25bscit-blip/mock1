@@ -16,3 +16,11 @@ git_commit_-m_[RSHIFT]'prompt13[RSHIFT]'
 git_puh[BACKSPACE]sh
 creat[BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE][BACKSPACE]prompt_14_create_a_multiple_choiu[BACKSPACE]ce_quix[BACKSPACE]z_using_bundlesd[BACKSPACE][BACKSPACE]d_safety_questions_
 git_add_.
+git_commit_-m_[RSHIFT]'prompt14[RSHIFT]'
+git_push
+prompt_5[BACKSPACE]15_show_correct_answer_and_explanations_afterr[BACKSPACE][BACKSPACE]r_the_user_sub,[BACKSPACE]mit_the_selections
+git_add_.
+git_commit_-m_[RSHIFT]'prompt2[BACKSPACE]15[RSHIFT]'
+f[BACKSPACE]git_push
+_prompt_16_display_y[BACKSPACE]the_final_score_missed_questions_and_a_retry_button
+_git_add_,[BACKSPACE].
