@@ -3,6 +3,7 @@ import 'quiz_models.dart';
 class UserProgress {
   const UserProgress({
     this.learnedPosterIds = const {},
+    this.viewedPosterIds = const {},
     this.bookmarkedPosterIds = const {},
     this.quizHistory = const [],
     this.streakDays = 0,
@@ -10,6 +11,7 @@ class UserProgress {
   });
 
   final Set<String> learnedPosterIds;
+  final Set<String> viewedPosterIds;
   final Set<String> bookmarkedPosterIds;
   final List<QuizAttempt> quizHistory;
   final int streakDays;
@@ -17,6 +19,7 @@ class UserProgress {
 
   UserProgress copyWith({
     Set<String>? learnedPosterIds,
+    Set<String>? viewedPosterIds,
     Set<String>? bookmarkedPosterIds,
     List<QuizAttempt>? quizHistory,
     int? streakDays,
@@ -24,6 +27,7 @@ class UserProgress {
   }) {
     return UserProgress(
       learnedPosterIds: learnedPosterIds ?? this.learnedPosterIds,
+      viewedPosterIds: viewedPosterIds ?? this.viewedPosterIds,
       bookmarkedPosterIds: bookmarkedPosterIds ?? this.bookmarkedPosterIds,
       quizHistory: quizHistory ?? this.quizHistory,
       streakDays: streakDays ?? this.streakDays,
@@ -33,6 +37,7 @@ class UserProgress {
 
   Map<String, dynamic> toJson() => {
         'learnedPosterIds': learnedPosterIds.toList(),
+        'viewedPosterIds': viewedPosterIds.toList(),
         'bookmarkedPosterIds': bookmarkedPosterIds.toList(),
         'quizHistory': quizHistory.map((e) => e.toJson()).toList(),
         'streakDays': streakDays,
@@ -42,6 +47,7 @@ class UserProgress {
   factory UserProgress.fromJson(Map<String, dynamic> json) {
     return UserProgress(
       learnedPosterIds: Set<String>.from(json['learnedPosterIds'] as List? ?? []),
+      viewedPosterIds: Set<String>.from(json['viewedPosterIds'] as List? ?? []),
       bookmarkedPosterIds: Set<String>.from(json['bookmarkedPosterIds'] as List? ?? []),
       quizHistory: (json['quizHistory'] as List? ?? [])
           .map((e) => QuizAttempt.fromJson(e as Map<String, dynamic>))

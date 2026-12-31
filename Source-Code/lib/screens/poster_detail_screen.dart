@@ -22,6 +22,12 @@ class PosterDetailScreen extends StatelessWidget {
     final isLearned = controller.isLearned(poster.id);
     final isBookmarked = controller.isBookmarked(poster.id);
 
+    if (!controller.isViewed(poster.id)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.markViewed(poster.id);
+      });
+    }
+
     final allPosters = SeedData.posters;
     final currentIndex = allPosters.indexWhere((p) => p.id == poster.id);
     final nextPoster = allPosters[(currentIndex + 1) % allPosters.length];

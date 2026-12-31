@@ -20,8 +20,11 @@ class PosterlyController extends ChangeNotifier {
   List<SafetyPoster> get posters => SeedData.posters;
   int get totalPosters => SeedData.posters.length;
   int get learnedCount => _progress.learnedPosterIds.length;
+  int get viewedCount => _progress.viewedPosterIds.length;
   double get overallMastery =>
       totalPosters == 0 ? 0 : learnedCount / totalPosters;
+  double get readingProgress =>
+      totalPosters == 0 ? 0 : viewedCount / totalPosters;
 
   SafetyPoster get posterOfTheDay {
     final dayIndex = DateTime.now().day % SeedData.posters.length;
@@ -37,8 +40,23 @@ class PosterlyController extends ChangeNotifier {
   bool isLearned(String posterId) =>
       _progress.learnedPosterIds.contains(posterId);
 
+  bool isViewed(String posterId) =>
+      _progress.viewedPosterIds.contains(posterId);
+
   bool isBookmarked(String posterId) =>
       _progress.bookmarkedPosterIds.contains(posterId);
+
+  Future<void> markViewed(String posterId) async {
+    if (_progress.viewedPosterIds.contains(posterId)) return;
+    final next = Set<String>.from(_progress.viewedPosterIds)..add(posterId);
+    _progress = _progress.copyWith(
+      viewedPosterIds: next,
+      streakDays: _calculateNextStreak(),
+      lastActiveDate: DateTime.now(),
+    );
+    notifyListeners();
+    await _storage.saveProgress(_progress);
+  }
 
   double categoryMastery(PosterCategory category) {
     final catPosters = SeedData.postersByCategory(category);

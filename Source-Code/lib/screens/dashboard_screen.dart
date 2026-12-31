@@ -109,9 +109,20 @@ class DashboardScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    '${controller.learnedCount} of ${controller.totalPosters} posters learned',
+                    '${controller.viewedCount} of ${controller.totalPosters} viewed • ${controller.learnedCount} learned',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    child: LinearProgressIndicator(
+                      value: controller.readingProgress,
+                      minHeight: 5,
+                      color: theme.colorScheme.tertiary,
+                      backgroundColor:
+                          theme.colorScheme.onPrimaryContainer.withValues(alpha: 0.16),
                     ),
                   ),
                 ],
