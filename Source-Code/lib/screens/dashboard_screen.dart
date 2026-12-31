@@ -6,6 +6,7 @@ import '../providers/posterly_provider.dart';
 import '../routes/app_routes.dart';
 import '../theme/app_theme.dart';
 import '../widgets/sign_badge.dart';
+import 'about_screen.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({
@@ -49,6 +50,15 @@ class DashboardScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Posterly'),
         actions: [
+          IconButton(
+            tooltip: 'About & Preferences',
+            icon: const Icon(Icons.info_outline_rounded),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const AboutScreen()),
+              );
+            },
+          ),
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.lg),
             child: Semantics(
@@ -62,9 +72,13 @@ class DashboardScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: AppSpacing.screenPadding,
-        children: [
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: ListView(
+            padding: AppSpacing.screenPadding,
+            children: [
           Text(
             'Welcome back to Posterly',
             style: theme.textTheme.headlineSmall,
@@ -282,7 +296,9 @@ class DashboardScreen extends StatelessWidget {
               );
             }).toList(),
           ),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }

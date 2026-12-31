@@ -14,10 +14,18 @@ class PosterlyController extends ChangeNotifier {
   UserProgress _progress = const UserProgress();
   bool _loaded = false;
   String? _errorMessage;
+  ThemeMode _themeMode = ThemeMode.system;
 
   UserProgress get progress => _progress;
   bool get isLoaded => _loaded;
   String? get errorMessage => _errorMessage;
+  ThemeMode get themeMode => _themeMode;
+
+  void setThemeMode(ThemeMode mode) {
+    if (_themeMode == mode) return;
+    _themeMode = mode;
+    notifyListeners();
+  }
 
   List<SafetyPoster> get posters => SeedData.posters;
   int get totalPosters => SeedData.posters.length;

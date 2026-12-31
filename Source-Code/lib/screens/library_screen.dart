@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/safety_poster.dart';
 import '../providers/posterly_provider.dart';
 import '../routes/app_routes.dart';
+import '../widgets/error_state_view.dart';
 import '../widgets/poster_card.dart';
 
 class LibraryScreen extends StatefulWidget {
@@ -115,25 +116,19 @@ class _LibraryScreenState extends State<LibraryScreen> {
           const SizedBox(height: 8),
           Expanded(
             child: filtered.isEmpty
-                ? Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Text('No posters match your search.'),
-                        const SizedBox(height: 12),
-                        OutlinedButton.icon(
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() {
-                              _query = '';
-                              _selectedCategory = null;
-                            });
-                          },
-                          icon: const Icon(Icons.filter_alt_off_rounded),
-                          label: const Text('Clear filters'),
-                        ),
-                      ],
-                    ),
+                ? ErrorStateView(
+                    icon: Icons.search_off_rounded,
+                    title: 'No matching posters',
+                    message:
+                        'Try a different keyword or clear your active category filter.',
+                    retryLabel: 'Clear filters',
+                    onRetry: () {
+                      _searchController.clear();
+                      setState(() {
+                        _query = '';
+                        _selectedCategory = null;
+                      });
+                    },
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.all(16),

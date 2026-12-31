@@ -13,20 +13,45 @@ class AppRoutes {
   static const String quizResult = '/quiz-result';
   static const String reference = '/reference';
 
+  static Route<T> _fadeSlideRoute<T>({
+    required String name,
+    required Widget page,
+  }) {
+    return PageRouteBuilder<T>(
+      settings: RouteSettings(name: name),
+      transitionDuration: const Duration(milliseconds: 220),
+      reverseTransitionDuration: const Duration(milliseconds: 180),
+      pageBuilder: (_, _, _) => page,
+      transitionsBuilder: (_, animation, _, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+        );
+        return FadeTransition(
+          opacity: curved,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0.04, 0),
+              end: Offset.zero,
+            ).animate(curved),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+
   static void openReference(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute(
-        settings: const RouteSettings(name: reference),
-        builder: (_) => const ReferenceScreen(),
-      ),
+      _fadeSlideRoute(name: reference, page: const ReferenceScreen()),
     );
   }
 
   static void openPosterDetail(BuildContext context, SafetyPoster poster) {
     Navigator.of(context).push(
-      MaterialPageRoute(
-        settings: const RouteSettings(name: posterDetail),
-        builder: (_) => PosterDetailScreen(poster: poster),
+      _fadeSlideRoute(
+        name: posterDetail,
+        page: PosterDetailScreen(poster: poster),
       ),
     );
   }
@@ -36,9 +61,9 @@ class AppRoutes {
     PosterCategory? category,
     bool replace = false,
   }) {
-    final route = MaterialPageRoute(
-      settings: const RouteSettings(name: quizSession),
-      builder: (_) => QuizScreen(category: category),
+    final route = _fadeSlideRoute(
+      name: quizSession,
+      page: QuizScreen(category: category),
     );
     if (replace) {
       Navigator.of(context).pushReplacement(route);
@@ -49,9 +74,9 @@ class AppRoutes {
 
   static void openQuizResult(BuildContext context, QuizAttempt attempt) {
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        settings: const RouteSettings(name: quizResult),
-        builder: (_) => QuizResultScreen(attempt: attempt),
+      _fadeSlideRoute(
+        name: quizResult,
+        page: QuizResultScreen(attempt: attempt),
       ),
     );
   }
