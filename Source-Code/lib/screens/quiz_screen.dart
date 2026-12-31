@@ -163,7 +163,42 @@ class _QuizScreenState extends State<QuizScreen> {
               color: theme.colorScheme.surfaceContainerHighest,
               child: Padding(
                 padding: const EdgeInsets.all(14),
-                child: Text(question.explanation),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          _selectedOption == question.correctOptionIndex
+                              ? Icons.check_circle_rounded
+                              : Icons.info_rounded,
+                          size: 18,
+                          color: _selectedOption == question.correctOptionIndex
+                              ? Colors.green.shade600
+                              : theme.colorScheme.primary,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          _selectedOption == question.correctOptionIndex
+                              ? 'Correct!'
+                              : 'Incorrect',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Correct answer: ${question.options[question.correctOptionIndex]}',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(question.explanation),
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 16),
