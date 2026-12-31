@@ -1,0 +1,163 @@
+{
+  "topics": [
+    {
+      "id": "fire_evacuation",
+      "title": "Fire Evacuation",
+      "category": "fireSafety",
+      "signType": "fireEquipment",
+      "summary": "Safe, calm steps to evacuate the office during a fire alarm.",
+      "guidanceSteps": [
+        {
+          "order": 1,
+          "title": "Raise the Alarm",
+          "instruction": "Activate the nearest red fire alarm call point if the alarm is not already sounding."
+        },
+        {
+          "order": 2,
+          "title": "Stop & Leave Belongings",
+          "instruction": "Pause work immediately and leave laptops, bags, and coats behind."
+        },
+        {
+          "order": 3,
+          "title": "Use the Stairs Only",
+          "instruction": "Follow the green illuminated exit signs down the nearest emergency stairwell. Never use elevators."
+        },
+        {
+          "order": 4,
+          "title": "Assemble & Check In",
+          "instruction": "Proceed directly to the outdoor assembly point and report to your floor warden for headcount."
+        }
+      ],
+      "examples": [
+        {
+          "location": "Elevator Lobby",
+          "scenario": "Smoke alarm triggers while you are waiting for the lift.",
+          "doAction": "Turn away from the elevator and walk to the marked stairwell.",
+          "avoidAction": "Do not press the elevator button or wait for doors to open."
+        },
+        {
+          "location": "Office Pantry",
+          "scenario": "A small microwave fire breaks out near the exit.",
+          "doAction": "Alert others, close the door if safe, and trigger the call point.",
+          "avoidAction": "Do not open windows or try to carry a burning appliance outside."
+        }
+      ]
+    },
+    {
+      "id": "severe_weather",
+      "title": "Severe Weather",
+      "category": "emergencyExit",
+      "signType": "warning",
+      "summary": "How to shelter safely during storms, high winds, or flooding.",
+      "guidanceSteps": [
+        {
+          "order": 1,
+          "title": "Monitor Official Alerts",
+          "instruction": "Follow instructions from building security and local weather advisories."
+        },
+        {
+          "order": 2,
+          "title": "Move Away from Glass",
+          "instruction": "Step away from exterior windows, skylights, and glass partition walls."
+        },
+        {
+          "order": 3,
+          "title": "Shelter in Interior Spaces",
+          "instruction": "Gather in central hallways, inner meeting rooms, or designated lower-floor shelter zones."
+        },
+        {
+          "order": 4,
+          "title": "Wait for the All-Clear",
+          "instruction": "Stay indoors until Facilities confirms there are no downed lines or flooding outside."
+        }
+      ],
+      "examples": [
+        {
+          "location": "Open-Plan Corner Desks",
+          "scenario": "Sudden thunderstorm with high winds rattles floor-to-ceiling windows.",
+          "doAction": "Move into an interior corridor or windowless conference room.",
+          "avoidAction": "Do not stand near windows to film the storm."
+        },
+        {
+          "location": "Ground Floor Exit",
+          "scenario": "Heavy rain causes standing water near the parking lot entrance.",
+          "doAction": "Stay inside and wait for the Facilities safety update.",
+          "avoidAction": "Do not walk or drive through moving or deep floodwater."
+        }
+      ]
+    },
+    {
+      "id": "first_aid_awareness",
+      "title": "First Aid Awareness",
+      "category": "firstAid",
+      "signType": "safeCondition",
+      "summary": "Essential first response steps for minor injuries and medical emergencies.",
+      "guidanceSteps": [
+        {
+          "order": 1,
+          "title": "Ensure Scene Safety",
+          "instruction": "Check that the area is safe from electrical, chemical, or trip hazards before helping."
+        },
+        {
+          "order": 2,
+          "title": "Call for Help Early",
+          "instruction": "Alert a trained office first-aider and call emergency services for severe injuries or fainting."
+        },
+        {
+          "order": 3,
+          "title": "Use Clean Supplies",
+          "instruction": "Wear disposable gloves from the green cross first aid station before treating wounds."
+        },
+        {
+          "order": 4,
+          "title": "Report & Restock",
+          "instruction": "Log the incident with Facilities so used bandages and antiseptics can be replaced."
+        }
+      ],
+      "examples": [
+        {
+          "location": "Main Pantry",
+          "scenario": "A colleague suffers a minor burn from hot water.",
+          "doAction": "Cool the burn under clean running water for 10–20 minutes and seek first aid.",
+          "avoidAction": "Do not apply ice, butter, or toothpaste to the burn."
+        },
+        {
+          "location": "Main Lobby",
+          "scenario": "A visitor collapses and is unresponsive.",
+          "doAction": "Call emergency services immediately and bring the nearest AED defibrillator.",
+          "avoidAction": "Do not leave the person alone or move them unnecessarily."
+        }
+      ]
+    }
+  ],
+  "emergencyContacts": [
+    {
+      "id": "emergency_services",
+      "label": "National Emergency Services",
+      "role": "Fire, Police & Ambulance",
+      "number": "112",
+      "availability": "24/7"
+    },
+    {
+      "id": "office_security",
+      "label": "Building Security Desk",
+      "role": "Main Lobby & Access Control",
+      "number": "Ext. 100",
+      "availability": "24/7"
+    },
+    {
+      "id": "first_aider",
+      "label": "On-Site First Aid Coordinator",
+      "role": "Medical Response & Kit Restock",
+      "number": "Ext. 105",
+      "availability": "Mon–Fri, 08:30–18:30"
+    },
+    {
+      "id": "facilities_helpdesk",
+      "label": "Facilities & Safety Team",
+      "role": "Electrical, Spills & Weather Alerts",
+      "number": "Ext. 200",
+      "availability": "Mon–Fri, 08:00–19:00"
+    }
+  ]
+}

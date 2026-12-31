@@ -27,3 +27,10 @@ git_commit_-m_[RSHIFT]'prompt5[RSHIFT]'
 git_push
 prompt_6_create_dart_mdels_[LEFT][LEFT][LEFT][LEFT][LEFT]o[RIGHT][RIGHT][RIGHT][RIGHT]_for_safety_topics_guidance_steps_examples_and_quiz_questions
 git_add_.
+git_commit_[RSHIFT]'[BACKSPACE]-m_[RSHIFT]'prompt_[BACKSPACE]6[RSHIFT]'
+git_push
+git_add_._
+git_commit-m[LEFT][LEFT]_[RIGHT][RIGHT][RSHIFT]'[LEFT]_[RIGHT]prompt6[RSHIFT]'
+git_push
+g[BACKSPACE]prompt_7_add_buundled_[LSHIFT]JSON_content_for_the[BACKSPACE][BACKSPACE][BACKSPACE]fire_evacuation_severe_weather_first_aid_awareness_and_emergency_contacts
+git_add_.
