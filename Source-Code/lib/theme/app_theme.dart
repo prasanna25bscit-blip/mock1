@@ -26,6 +26,19 @@ class AppRadius {
   static const double xl = 20;
 }
 
+/// Curated premium Material 3 color palettes for Posterly.
+enum AppColorPalette {
+  oceanBlue('Ocean Blue', Color(0xFF1D4ED8)),
+  emeraldTrust('Emerald', Color(0xFF059669)),
+  royalIndigo('Indigo', Color(0xFF4F46E5)),
+  sunsetAmber('Amber', Color(0xFFD97706));
+
+  const AppColorPalette(this.label, this.seedColor);
+
+  final String label;
+  final Color seedColor;
+}
+
 class AppTheme {
   const AppTheme._();
 
@@ -78,9 +91,12 @@ class AppTheme {
     );
   }
 
-  static ThemeData _buildTheme(Brightness brightness) {
+  static ThemeData _buildTheme(
+    Brightness brightness, {
+    Color seedColor = primarySeed,
+  }) {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: primarySeed,
+      seedColor: seedColor,
       brightness: brightness,
     );
     final isDark = brightness == Brightness.dark;
@@ -185,6 +201,12 @@ class AppTheme {
 
   static final ThemeData light = _buildTheme(Brightness.light);
   static final ThemeData dark = _buildTheme(Brightness.dark);
+
+  static ThemeData lightFor(AppColorPalette palette) =>
+      _buildTheme(Brightness.light, seedColor: palette.seedColor);
+
+  static ThemeData darkFor(AppColorPalette palette) =>
+      _buildTheme(Brightness.dark, seedColor: palette.seedColor);
 
   /// Subtle theme-aware background gradient for Posterly screens.
   static LinearGradient backgroundGradient(BuildContext context) {

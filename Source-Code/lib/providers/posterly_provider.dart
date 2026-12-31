@@ -5,6 +5,7 @@ import '../models/quiz_models.dart';
 import '../models/safety_poster.dart';
 import '../models/user_progress.dart';
 import '../services/storage_service.dart';
+import '../theme/app_theme.dart';
 
 class PosterlyController extends ChangeNotifier {
   PosterlyController({StorageService? storage})
@@ -15,15 +16,23 @@ class PosterlyController extends ChangeNotifier {
   bool _loaded = false;
   String? _errorMessage;
   ThemeMode _themeMode = ThemeMode.system;
+  AppColorPalette _palette = AppColorPalette.oceanBlue;
 
   UserProgress get progress => _progress;
   bool get isLoaded => _loaded;
   String? get errorMessage => _errorMessage;
   ThemeMode get themeMode => _themeMode;
+  AppColorPalette get palette => _palette;
 
   void setThemeMode(ThemeMode mode) {
     if (_themeMode == mode) return;
     _themeMode = mode;
+    notifyListeners();
+  }
+
+  void setPalette(AppColorPalette palette) {
+    if (_palette == palette) return;
+    _palette = palette;
     notifyListeners();
   }
 

@@ -96,6 +96,25 @@ class AboutScreen extends StatelessWidget {
                       },
                     ),
                   ),
+                  const SizedBox(height: AppSpacing.lg),
+                  Text('Color Theme', style: theme.textTheme.titleSmall),
+                  const SizedBox(height: AppSpacing.sm),
+                  Wrap(
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.sm,
+                    children: AppColorPalette.values.map((palette) {
+                      final selected = controller.palette == palette;
+                      return ChoiceChip(
+                        avatar: CircleAvatar(
+                          radius: 8,
+                          backgroundColor: palette.seedColor,
+                        ),
+                        label: Text(palette.label),
+                        selected: selected,
+                        onSelected: (_) => controller.setPalette(palette),
+                      );
+                    }).toList(),
+                  ),
                 ],
               ),
             ),

@@ -55,8 +55,8 @@ class _PosterlyAppState extends State<PosterlyApp> {
           return MaterialApp(
             title: 'Posterly',
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
-            darkTheme: AppTheme.dark,
+            theme: AppTheme.lightFor(_controller.palette),
+            darkTheme: AppTheme.darkFor(_controller.palette),
             themeMode: _controller.themeMode,
             home: Scaffold(
               body: IndexedStack(index: _selectedIndex, children: destinations),

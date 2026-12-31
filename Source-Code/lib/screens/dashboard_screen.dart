@@ -5,6 +5,7 @@ import '../models/safety_poster.dart';
 import '../providers/posterly_provider.dart';
 import '../routes/app_routes.dart';
 import '../theme/app_theme.dart';
+import '../widgets/animated_gradient_background.dart';
 import '../widgets/sign_badge.dart';
 import 'about_screen.dart';
 
@@ -73,10 +74,7 @@ class DashboardScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: AppTheme.backgroundGradient(context),
-        ),
+      body: AnimatedGradientBackground(
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
