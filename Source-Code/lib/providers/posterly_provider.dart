@@ -13,9 +13,11 @@ class PosterlyController extends ChangeNotifier {
   final StorageService _storage;
   UserProgress _progress = const UserProgress();
   bool _loaded = false;
+  String? _errorMessage;
 
   UserProgress get progress => _progress;
   bool get isLoaded => _loaded;
+  String? get errorMessage => _errorMessage;
 
   List<SafetyPoster> get posters => SeedData.posters;
   int get totalPosters => SeedData.posters.length;
@@ -32,7 +34,12 @@ class PosterlyController extends ChangeNotifier {
   }
 
   Future<void> load() async {
-    _progress = await _storage.loadProgress();
+    _errorMessage = null;
+    try {
+      _progress = await _storage.loadProgress();
+    } catch (_) {
+      _errorMessage = 'Could not load saved progress. You can continue or retry.';
+    }
     _loaded = true;
     notifyListeners();
   }

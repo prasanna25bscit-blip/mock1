@@ -7,6 +7,7 @@ import '../models/quiz_models.dart';
 import '../models/safety_poster.dart';
 import '../providers/posterly_provider.dart';
 import '../routes/app_routes.dart';
+import '../widgets/error_state_view.dart';
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({
@@ -76,6 +77,21 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_questions.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text(widget.category?.label ?? 'Random Safety Quiz'),
+        ),
+        body: ErrorStateView(
+          title: 'Quiz content unavailable',
+          message:
+              'No valid questions were found for this topic. Try again or go back to pick another category.',
+          retryLabel: 'Go Back',
+          onRetry: () => Navigator.of(context).pop(),
+        ),
+      );
+    }
+
     final theme = Theme.of(context);
     final question = _questions[_currentIndex];
     final progress = (_currentIndex + 1) / _questions.length;
