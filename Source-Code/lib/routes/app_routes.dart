@@ -5,11 +5,22 @@ import '../models/quiz_models.dart';
 import '../screens/poster_detail_screen.dart';
 import '../screens/quiz_result_screen.dart';
 import '../screens/quiz_screen.dart';
+import '../screens/reference_screen.dart';
 
 class AppRoutes {
   static const String posterDetail = '/poster-detail';
   static const String quizSession = '/quiz-session';
   static const String quizResult = '/quiz-result';
+  static const String reference = '/reference';
+
+  static void openReference(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        settings: const RouteSettings(name: reference),
+        builder: (_) => const ReferenceScreen(),
+      ),
+    );
+  }
 
   static void openPosterDetail(BuildContext context, SafetyPoster poster) {
     Navigator.of(context).push(
