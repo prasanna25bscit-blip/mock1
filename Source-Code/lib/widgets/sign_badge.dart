@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/safety_poster.dart';
+import 'glass_icon.dart';
 
 class SignBadge extends StatelessWidget {
   const SignBadge({
@@ -16,35 +17,15 @@ class SignBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = signType.color;
-    final shape = signType == SafetySignType.mandatory ||
-            signType == SafetySignType.prohibition
-        ? BoxShape.circle
-        : BoxShape.rectangle;
+    final isCircular = signType == SafetySignType.mandatory ||
+        signType == SafetySignType.prohibition;
 
-    return Semantics(
-      label: '${signType.label} safety sign',
-      image: true,
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.14),
-          shape: shape,
-          borderRadius: shape == BoxShape.rectangle
-              ? BorderRadius.circular(size * 0.24)
-              : null,
-          border: Border.all(color: color, width: 2),
-        ),
-        alignment: Alignment.center,
-        child: ExcludeSemantics(
-          child: Icon(
-            icon ?? Icons.shield_rounded,
-            color: color,
-            size: size * 0.52,
-          ),
-        ),
-      ),
+    return GlassIcon(
+      icon: icon ?? Icons.shield_rounded,
+      color: signType.color,
+      size: size,
+      isCircular: isCircular,
+      semanticLabel: '${signType.label} safety sign',
     );
   }
 }

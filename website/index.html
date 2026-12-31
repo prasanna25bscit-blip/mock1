@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-palette="ocean">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posterly — Office Safety Posters Made Simple</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --secondary: #38bdf8;
+      --bg: #f8fafc;
+      --surface: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.75);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: rgba(30, 41, 59, 0.68);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    }
+    [data-palette="emerald"] { --primary: #059669; --secondary: #34d399; }
+    [data-palette="indigo"]  { --primary: #4f46e5; --secondary: #818cf8; }
+    [data-palette="amber"]   { --primary: #d97706; --secondary: #fbbf24; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--primary) 26%, transparent), transparent 45%),
+        radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--secondary) 24%, transparent), transparent 42%),
+        radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 50%),
+        var(--bg);
+      background-size: 160% 160%;
+      animation: drift 12s ease-in-out infinite alternate;
+      line-height: 1.55;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    @keyframes drift {
+      from { background-position: 0% 0%; }
+      to   { background-position: 100% 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 48px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.25rem; }
+    .glass-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: grid; place-items: center; font-size: 1.35rem;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 28%, transparent), rgba(255,255,255,0.3));
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .swatch {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border);
+      cursor: pointer; transition: transform 0.15s ease;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600;
+      cursor: pointer; backdrop-filter: blur(12px); transition: transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--primary); color: #fff; border-color: transparent;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    .hero { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+    .hero h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -0.03em; margin-bottom: 14px; }
+    .hero p { font-size: 1.1rem; color: var(--muted); margin-bottom: 24px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px; margin-bottom: 48px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 14px 0 6px; font-size: 1.08rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    .quiz-box { max-width: 680px; margin: 0 auto 48px; }
+    .quiz-options { display: grid; gap: 10px; margin-top: 14px; }
+    .quiz-opt {
+      text-align: left; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.22);
+      color: var(--text); font-weight: 500; cursor: pointer;
+    }
+    .quiz-opt.correct { border-color: #16a34a; background: rgba(22, 163, 74, 0.16); }
+    .quiz-opt.wrong   { border-color: #dc2626; background: rgba(220, 38, 38, 0.16); }
+    .quiz-feedback { margin-top: 12px; font-size: 0.94rem; color: var(--muted); }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="glass-icon" aria-hidden="true">🛡️</div>
+        <span>Posterly</span>
+      </div>
+      <div class="controls" aria-label="Theme preferences">
+        <button class="swatch" style="background:#1d4ed8" title="Ocean Blue" onclick="setPalette('ocean')"></button>
+        <button class="swatch" style="background:#059669" title="Emerald" onclick="setPalette('emerald')"></button>
+        <button class="swatch" style="background:#4f46e5" title="Indigo" onclick="setPalette('indigo')"></button>
+        <button class="swatch" style="background:#d97706" title="Amber" onclick="setPalette('amber')"></button>
+        <button class="btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Office Safety Posters, Made Clear &amp; Interactive.</h1>
+      <p>Posterly helps employees learn workplace safety signs, follow emergency steps, track reading progress, and test their knowledge — 100% offline on Android.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#features" style="text-decoration:none">Explore Features</a>
+        <a class="btn" href="#quiz" style="text-decoration:none">Try Quick Quiz</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <div class="glass-icon" aria-hidden="true">🔥</div>
+        <h3>Fire Evacuation</h3>
+        <p>Alarm call points, extinguisher PASS method, and stairwell-only exit procedures.</p>
+      </div>
+      <div class="card">
+        <div class="glass-icon" aria-hidden="true">⚡</div>
+        <h3>Electrical Safety</h3>
+        <p>High-voltage hazard clearance rules and preventing overloaded office power strips.</p>
+      </div>
+      <div class="card">
+        <div class="glass-icon" aria-hidden="true">⛈️</div>
+        <h3>Severe Weather</h3>
+        <p>Interior shelter protocols and staying clear of glass during high winds and storms.</p>
+      </div>
+      <div class="card">
+        <div class="glass-icon" aria-hidden="true">🩹</div>
+        <h3>First Aid &amp; AED</h3>
+        <p>First aid kit restocking, minor burn response, and using voice-guided AED units.</p>
+      </div>
+    </section>
+
+    <section id="quiz" class="card quiz-box">
+      <h2 style="margin-bottom:6px">Try a Sample Safety Quiz</h2>
+      <p style="color:var(--muted)">What color is a standard emergency exit / safe condition sign?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false)">Yellow triangle</button>
+        <button class="quiz-opt" onclick="answer(this, true)">Green square or rectangle</button>
+        <button class="quiz-opt" onclick="answer(this, false)">Blue circle</button>
+        <button class="quiz-opt" onclick="answer(this, false)">Red square</button>
+      </div>
+      <p class="quiz-feedback" id="quizFeedback"></p>
+    </section>
+
+    <footer>
+      <strong>Posterly</strong> • Application ID: <code>com.examples.posterly</code> • Built with Flutter &amp; Material 3
+    </footer>
+  </div>
+
+  <script>
+    function setPalette(name) {
+      document.documentElement.setAttribute('data-palette', name);
+    }
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      document.getElementById('themeToggle').textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+    }
+    function answer(btn, isCorrect) {
+      document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      document.getElementById('quizFeedback').textContent = isCorrect
+        ? 'Correct! Green signs mark emergency exits, escape routes, and first aid stations.'
+        : 'Not quite — the correct answer is Green square or rectangle.';
+    }
+  </script>
+</body>
+</html>
