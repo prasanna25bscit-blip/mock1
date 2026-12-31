@@ -41,3 +41,7 @@ git_add_.
 git_commit_-m_promt[BACKSPACE]pt7[LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][LEFT][RIGHT][RSHIFT]'[RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RIGHT][RSHIFT]'
 git_push
 prompt_8_re[BACKSPACE][BACKSPACE]create_a_welcoming_dashboard_wth[LEFT][LEFT]i[RIGHT][RIGHT]_featured_safety_topics_and_shortcut_to_the_library_and_quizgit_add_.
+git_commit_-m_[RSHIFT]'prompt8[RSHIFT]'
+git_push
+git_add_
+git_add.[BACKSPACE]_.
