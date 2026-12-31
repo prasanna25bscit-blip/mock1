@@ -51,10 +51,13 @@ class DashboardScreen extends StatelessWidget {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: AppSpacing.lg),
-            child: Chip(
-              avatar: const Icon(Icons.local_fire_department_rounded, size: 18),
-              label: Text('${controller.progress.streakDays}d'),
-              visualDensity: VisualDensity.compact,
+            child: Semantics(
+              label: '${controller.progress.streakDays} day learning streak',
+              child: Chip(
+                avatar: const Icon(Icons.local_fire_department_rounded, size: 18),
+                label: Text('${controller.progress.streakDays}d'),
+                visualDensity: VisualDensity.standard,
+              ),
             ),
           ),
         ],

@@ -22,21 +22,28 @@ class SignBadge extends StatelessWidget {
         ? BoxShape.circle
         : BoxShape.rectangle;
 
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
-        shape: shape,
-        borderRadius:
-            shape == BoxShape.rectangle ? BorderRadius.circular(size * 0.24) : null,
-        border: Border.all(color: color, width: 2),
-      ),
-      alignment: Alignment.center,
-      child: Icon(
-        icon ?? Icons.shield_rounded,
-        color: color,
-        size: size * 0.52,
+    return Semantics(
+      label: '${signType.label} safety sign',
+      image: true,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.14),
+          shape: shape,
+          borderRadius: shape == BoxShape.rectangle
+              ? BorderRadius.circular(size * 0.24)
+              : null,
+          border: Border.all(color: color, width: 2),
+        ),
+        alignment: Alignment.center,
+        child: ExcludeSemantics(
+          child: Icon(
+            icon ?? Icons.shield_rounded,
+            color: color,
+            size: size * 0.52,
+          ),
+        ),
       ),
     );
   }

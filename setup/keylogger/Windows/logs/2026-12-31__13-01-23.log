@@ -35,3 +35,9 @@ gt_[BACKSPACE][BACKSPACE]it_add_..[BACKSPACE]
 git_commit-m_[RSHIFT]'prompt_1[BACKSPACE][BACKSPACE]17[RSHIFT]'
 git_push
 git_c[BACKSPACE]add_.
+f[BACKSPACE]git_commit_[RSHIFT]-m_[RSHIFT]'prompy[BACKSPACE]y[BACKSPACE]t17[RSHIFT]'
+git_push
+git_add.
+git_add_/[BACKSPACE].
+git_commit_-m_[RSHIFT]'prompt17[RSHIFT]'
+git_puh[BACKSPACE]sh
