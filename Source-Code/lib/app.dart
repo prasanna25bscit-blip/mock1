@@ -75,12 +75,12 @@ class _PosterlyAppState extends State<PosterlyApp> {
               NavigationDestination(
                 icon: Icon(Icons.quiz_outlined),
                 selectedIcon: Icon(Icons.quiz_rounded),
-                label: 'Quizzes',
+                label: 'Quiz',
               ),
               NavigationDestination(
-                icon: Icon(Icons.insights_outlined),
-                selectedIcon: Icon(Icons.insights_rounded),
-                label: 'Progress',
+                icon: Icon(Icons.bookmark_outline_rounded),
+                selectedIcon: Icon(Icons.bookmark_rounded),
+                label: 'Saved',
               ),
             ],
           ),

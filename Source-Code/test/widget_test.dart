@@ -28,8 +28,8 @@ void main() {
     expect(find.text('Posterly'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Library'), findsOneWidget);
-    expect(find.text('Quizzes'), findsOneWidget);
-    expect(find.text('Progress'), findsOneWidget);
+    expect(find.text('Quiz'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
 
     await tester.tap(find.text('Library'));
     await tester.pumpAndSettle();

@@ -14,3 +14,6 @@ git_commit_-git_commit_-,[BACKSPACE]m_[RSHIFT]'prompt2[RSHIFT][RSHIFT][RSHIFT][R
 git_push
 git_add
 git_add_.
+git_commit_-m_[RSHIFT]'prompt3[RSHIFT]'
+git_push
+go[BACKSPACE]it_add_.
