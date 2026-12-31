@@ -48,6 +48,7 @@ class DashboardScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.transparent,
         title: const Text('Posterly'),
         actions: [
           IconButton(
@@ -72,13 +73,17 @@ class DashboardScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(
-            padding: AppSpacing.screenPadding,
-            children: [
+      body: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: AppTheme.backgroundGradient(context),
+        ),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: ListView(
+              padding: AppSpacing.screenPadding,
+              children: [
           Text(
             'Welcome back to Posterly',
             style: theme.textTheme.headlineSmall,
@@ -299,6 +304,7 @@ class DashboardScreen extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

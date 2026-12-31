@@ -185,4 +185,19 @@ class AppTheme {
 
   static final ThemeData light = _buildTheme(Brightness.light);
   static final ThemeData dark = _buildTheme(Brightness.dark);
+
+  /// Subtle theme-aware background gradient for Posterly screens.
+  static LinearGradient backgroundGradient(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [
+        scheme.primaryContainer.withValues(alpha: isDark ? 0.28 : 0.42),
+        scheme.surface,
+        scheme.secondaryContainer.withValues(alpha: isDark ? 0.20 : 0.30),
+      ],
+    );
+  }
 }
