@@ -1,167 +1,101 @@
-# <App Name>
+# Posterly
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Application ID:** `com.examples.posterly`  
+> **Platform:** Android (Flutter / Material 3)  
+> **Latest Release:** `v1.0.0` — `apk/Posterly.apk` & `apk/Posterly.aab`  
+> **Status:** Completed (offline-first Flutter app)
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+**Posterly** is an offline-first office Flutter application that teaches employees how to recognize, understand, and act on workplace safety posters. It covers fire evacuation, electrical hazards, ergonomics, emergency exits, severe weather, first aid awareness, and mandatory office rules. Employees can browse searchable poster guides, review step-by-step preparation and response checklists, bookmark important topics, track reading progress, and reinforce knowledge with multiple-choice quizzes.
 
 ---
 
-## Outcome
+## Target End Users
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
-
----
-
-## Technology Used
-
-| Category | Technology / Tool |
-|---|---|
-| **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+- **Office Employees:** Quickly learn everyday workplace safety signs and emergency steps.
+- **New Hires / Onboarding Teams:** Use Posterly as a self-paced safety awareness companion.
+- **Floor Wardens & First Aiders:** Share concise, consistent offline safety references during drills.
+- **Visitors & Contractors:** Understand mandatory office badges, exit routes, and emergency contacts.
 
 ---
 
 ## Key Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
+- **Welcoming Dashboard (`Home`):** Greeting header, daily learning streak chip, overall mastery & reading progress bars, Featured Safety Topics carousel, Poster of the Day, and shortcuts to **Library**, **Quiz**, and **About & Preferences**.
+- **Searchable Safety Library (`Library`):** Live keyword search with clear button, horizontal category filter chips, accessible `Semantics`-annotated cards showing title, category, sign type, and summary, plus a reset-filters empty state.
+- **Detailed Topic Screen (`PosterDetailScreen`):** Displays sign color meaning, **Explanation**, **Preparation Steps**, numbered **Response Guidance**, and an **Office Example** (Do vs. Avoid), along with Bookmark, Mark as Learned, Take Quiz, and Next Poster actions.
+- **Interactive Quiz Engine (`Quiz`):** Random 5-question quiz and category-specific quizzes using bundled questions, instant correct/incorrect highlighting, explicit correct answer + explanation feedback, final score, missed topic links, and **Retry Quiz**.
+- **Bookmarks & Progress (`Saved`):** Displays per-category mastery bars, bookmarked topics with one-tap removal (`SnackBar` confirmation), and recent quiz history.
+- **Offline Safety Reference (`ReferenceScreen`):** Expandable topic-grouped quick reference guides available with zero network connectivity.
+- **Bundled JSON Content:** `assets/data/safety_content.json` for Fire Evacuation, Severe Weather, First Aid Awareness, and Emergency Contacts.
+- **Material 3 Themes & Accessibility:** Full Light, Dark, and System theme switching (`AboutScreen`), semantic safety-sign palette, `AppSpacing` / `AppRadius` tokens, ≥ 48×48dp touch targets, and screen-reader labels.
+- **Local Persistence & Error Handling:** `SharedPreferences` JSON storage for learned, viewed, bookmarked, streak, and quiz history data, plus `ErrorStateView` retry guards for invalid/empty content.
 
 ---
 
-## Screenshots
+## Technical Flow
 
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
+```text
+main.dart → PosterlyApp (PosterlyScope + AnimatedBuilder for ThemeMode)
+  └── Bottom NavigationBar (IndexedStack)
+        ├── Home     → DashboardScreen
+        │                ├── Push → AboutScreen (System / Light / Dark ThemeMode)
+        │                └── Push → PosterDetailScreen (marks viewed automatically)
+        ├── Library  → LibraryScreen (live search + category FilterChips)
+        │                └── Push → PosterDetailScreen
+        ├── Quiz     → QuizHubScreen
+        │                └── Push → QuizScreen
+        │                            └── Replace → QuizResultScreen
+        │                                            └── Push → PosterDetailScreen
+        └── Saved    → ProgressScreen (category mastery, bookmarks, quiz history)
+                         └── Push → PosterDetailScreen
+```
 
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
-
----
-
-## Latest Release & APK
-
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+- **State Management:** `PosterlyController` (`ChangeNotifier`) exposed via `PosterlyScope` (`InheritedNotifier`).
+- **Persistence:** `StorageService` serializes `UserProgress` (`learnedPosterIds`, `viewedPosterIds`, `bookmarkedPosterIds`, `quizHistory`, `streakDays`, `lastActiveDate`) to `SharedPreferences`.
+- **Navigation:** Centralized `_fadeSlideRoute` transitions in `lib/routes/app_routes.dart`.
 
 ---
 
 ## Project Structure
 
 ```text
-.
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+Source-Code/
+├── assets/data/safety_content.json   # Bundled JSON topics & emergency contacts
+├── lib/
+│   ├── main.dart                     # App entry point
+│   ├── app.dart                      # ThemeMode & 4-tab NavigationBar shell
+│   ├── core/seed_data.dart           # Seeded safety posters & quiz bank
+│   ├── data/poster_data.dart         # Data module re-export
+│   ├── models/                       # SafetyPoster, SafetyTopic, QuizQuestion, UserProgress
+│   ├── providers/                    # PosterlyController & PosterlyScope
+│   ├── routes/app_routes.dart        # Fade-slide route helpers
+│   ├── screens/                      # Dashboard, Library, Detail, Quiz, Saved, Reference, About
+│   ├── services/storage_service.dart # SharedPreferences JSON persistence
+│   ├── theme/app_theme.dart          # Material 3 light/dark themes, AppSpacing, AppRadius
+│   └── widgets/                      # PosterCard, SignBadge, ErrorStateView
+└── test/
+    ├── widget_test.dart              # Seed data & tab smoke tests
+    ├── posterly_features_test.dart   # Serialization, bookmark, progress & scoring tests
+    └── posterly_widget_flows_test.dart # Navigation, search, detail & quiz flow tests
 ```
 
 ---
 
-## Getting Started (How to Run)
+## Testing & Release Build
 
-### Prerequisites
-- Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
-- Git
+Run inside `Source-Code/`:
 
-### Run Locally
-```bash
-# 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
-
-# 2. Install Flutter dependencies
-cd Source-Code
-flutter pub get
-
-# 3. Run the app
-flutter run
-```
-
-### Build Release APK
-```bash
-cd Source-Code
+```powershell
+flutter analyze
+flutter test
 flutter build apk --release
+flutter build appbundle --release
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
 
----
-
-## Testing & Verification
-
-| Check | Command | Result |
-|---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
-
----
-
-## Changelog
-
-Every milestone is tracked using a two-commit progression workflow.  
-View the full history in [CHANGELOG.md](CHANGELOG.md).
+Copy outputs into `apk/`:
+- `apk/Posterly.apk` (from `build/app/outputs/flutter-apk/app-release.apk`)
+- `apk/Posterly.aab` (from `build/app/outputs/bundle/release/app-release.aab`)
