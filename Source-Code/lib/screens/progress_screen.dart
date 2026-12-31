@@ -87,7 +87,19 @@ class ProgressScreen extends StatelessWidget {
                     leading: Icon(poster.icon, color: poster.signType.color),
                     title: Text(poster.title),
                     subtitle: Text(poster.category.label),
-                    trailing: const Icon(Icons.chevron_right_rounded),
+                    trailing: IconButton(
+                      tooltip: 'Remove from Saved',
+                      icon: const Icon(Icons.bookmark_remove_rounded),
+                      onPressed: () {
+                        controller.toggleBookmark(poster.id);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Removed "${poster.title}" from Saved'),
+                            duration: const Duration(seconds: 2),
+                          ),
+                        );
+                      },
+                    ),
                     onTap: () => AppRoutes.openPosterDetail(context, poster),
                   ),
                 ),
