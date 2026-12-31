@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/seed_data.dart';
 import '../models/safety_poster.dart';
 import '../providers/posterly_provider.dart';
 import '../routes/app_routes.dart';
+import '../theme/app_theme.dart';
 import '../widgets/sign_badge.dart';
 
 class DashboardScreen extends StatelessWidget {
@@ -22,12 +24,33 @@ class DashboardScreen extends StatelessWidget {
     final posterOfDay = controller.posterOfTheDay;
     final masteryPercent = (controller.overallMastery * 100).round();
 
+    final featuredTopics = <({String title, String subtitle, PosterCategory category, IconData icon})>[
+      (
+        title: 'Fire Evacuation',
+        subtitle: 'Exit routes & alarm steps',
+        category: PosterCategory.fireSafety,
+        icon: Icons.local_fire_department_rounded,
+      ),
+      (
+        title: 'Severe Weather',
+        subtitle: 'Shelter & safety alerts',
+        category: PosterCategory.emergencyExit,
+        icon: Icons.thunderstorm_rounded,
+      ),
+      (
+        title: 'First Aid Awareness',
+        subtitle: 'Quick injury response',
+        category: PosterCategory.firstAid,
+        icon: Icons.medical_services_rounded,
+      ),
+    ];
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Posterly'),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.only(right: AppSpacing.lg),
             child: Chip(
               avatar: const Icon(Icons.local_fire_department_rounded, size: 18),
               label: Text('${controller.progress.streakDays}d'),
@@ -37,26 +60,24 @@ class DashboardScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: AppSpacing.screenPadding,
         children: [
           Text(
-            'Stay safe at the office',
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
-            ),
+            'Welcome back to Posterly',
+            style: theme.textTheme.headlineSmall,
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: AppSpacing.xs),
           Text(
-            'Learn workplace safety posters in minutes.',
+            'Learn workplace safety posters and stay prepared.',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.lg),
           Card(
             color: theme.colorScheme.primaryContainer,
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: AppSpacing.cardPadding,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -67,7 +88,6 @@ class DashboardScreen extends StatelessWidget {
                         'Overall Mastery',
                         style: theme.textTheme.titleMedium?.copyWith(
                           color: theme.colorScheme.onPrimaryContainer,
-                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       Text(
@@ -79,15 +99,15 @@ class DashboardScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.sm),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
                     child: LinearProgressIndicator(
                       value: controller.overallMastery,
                       minHeight: 8,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: AppSpacing.sm),
                   Text(
                     '${controller.learnedCount} of ${controller.totalPosters} posters learned',
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -98,20 +118,101 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.xl),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () => onOpenLibrary(null),
+                  icon: const Icon(Icons.menu_book_rounded),
+                  label: const Text('Library'),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  onPressed: onOpenQuizzes,
+                  icon: const Icon(Icons.quiz_rounded),
+                  label: const Text('Start Quiz'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.xl),
           Text(
-            'Poster of the Day',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
+            'Featured Safety Topics',
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          SizedBox(
+            height: 126,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: featuredTopics.length,
+              separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.md),
+              itemBuilder: (context, index) {
+                final topic = featuredTopics[index];
+                final color = topic.category.accentColor;
+                return SizedBox(
+                  width: 176,
+                  child: Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () {
+                        final posters = SeedData.postersByCategory(topic.category);
+                        if (posters.isNotEmpty) {
+                          AppRoutes.openPosterDetail(context, posters.first);
+                        } else {
+                          onOpenLibrary(topic.category);
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.md),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CircleAvatar(
+                              radius: 18,
+                              backgroundColor: color.withValues(alpha: 0.14),
+                              child: Icon(topic.icon, color: color, size: 20),
+                            ),
+                            const Spacer(),
+                            Text(
+                              topic.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              topic.subtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.xl),
+          Text(
+            'Poster of the Day',
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: AppSpacing.sm),
           Card(
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: () => AppRoutes.openPosterDetail(context, posterOfDay),
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: AppSpacing.cardPadding,
                 child: Row(
                   children: [
                     SignBadge(
@@ -119,7 +220,7 @@ class DashboardScreen extends StatelessWidget {
                       icon: posterOfDay.icon,
                       size: 64,
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: AppSpacing.lg),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,17 +229,14 @@ class DashboardScreen extends StatelessWidget {
                             posterOfDay.category.label,
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: posterOfDay.signType.color,
-                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: AppSpacing.xs),
                           Text(
                             posterOfDay.title,
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: theme.textTheme.titleMedium,
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: AppSpacing.xs),
                           Text(
                             posterOfDay.summary,
                             style: theme.textTheme.bodySmall?.copyWith(
@@ -153,37 +251,15 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: () => onOpenLibrary(null),
-                  icon: const Icon(Icons.menu_book_rounded),
-                  label: const Text('Browse Library'),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FilledButton.tonalIcon(
-                  onPressed: onOpenQuizzes,
-                  icon: const Icon(Icons.quiz_rounded),
-                  label: const Text('Take a Quiz'),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.xl),
           Text(
             'Explore Categories',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: theme.textTheme.titleMedium,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.sm),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
             children: PosterCategory.values.map((category) {
               return ActionChip(
                 avatar: Icon(category.icon, size: 18, color: category.accentColor),
